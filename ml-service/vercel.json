@@ -1,0 +1,3 @@
+{
+  "buildCommand": "echo \"ml-service: không có bước build, chỉ nạp model trong saved_models/\""
+}
