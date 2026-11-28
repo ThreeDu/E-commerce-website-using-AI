@@ -35,7 +35,7 @@ async function searchProducts({ keyword, brand, category, priceMin, priceMax, so
     if (priceMin !== undefined || priceMax !== undefined) {
       filter.finalPrice = {};
       if (priceMin !== undefined) filter.finalPrice.$gte = Number(priceMin);
-      if (priceMax !== undefined) filter.priceMax = Number(priceMax);
+      if (priceMax !== undefined) filter.finalPrice.$lte = Number(priceMax);
     }
 
     let products = [];

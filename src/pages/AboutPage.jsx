@@ -19,8 +19,12 @@ import {
 
 function AboutPage() {
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = "Giới thiệu Đồ án Tốt nghiệp | TechShop.ai";
     window.scrollTo({ top: 0, behavior: "smooth" });
+    return () => {
+      document.title = previousTitle;
+    };
   }, []);
 
   return (

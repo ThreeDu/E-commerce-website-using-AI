@@ -403,8 +403,9 @@ async function processMessageStream({ message, sessionId, userId, context, onChu
   const { cleanText, productIds, quickReplies } = extractStructuredData(fullText);
   const products = await fetchProductCards(productIds);
 
-  if (onProducts && (products.length > 0 || quickReplies.length > 0)) {
-    onProducts({ products, quickReplies });
+  // Token đã stream còn chứa khối ```products/```quickReplies thô: gửi kèm text sạch để client thay thế
+  if (onProducts) {
+    onProducts({ products, quickReplies, text: cleanText });
   }
 
   // Save to session

@@ -293,6 +293,8 @@ function ChatbotWidget() {
         } else if (currentEvent === "products") {
           streamProducts = payload.products || [];
           streamQuickReplies = payload.quickReplies || [];
+          // Thay text đã stream (còn khối products/quickReplies thô) bằng bản server đã làm sạch
+          if (typeof payload.text === "string" && payload.text) streamedText = payload.text;
         } else if (currentEvent === "done") {
           if (payload.sessionId && payload.sessionId !== sessionId) {
             setSessionId(payload.sessionId);
