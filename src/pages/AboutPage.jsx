@@ -15,7 +15,13 @@ import {
   faLightbulb,
   faCompass,
   faCode,
+  faKey,
+  faDatabase,
+  faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
+
+// Tài khoản quản trị dùng thử cho người chấm/xem demo
+const DEMO_ADMIN = { email: "admin@gmail.com", password: "123123" };
 
 function AboutPage() {
   useEffect(() => {
@@ -59,7 +65,7 @@ function AboutPage() {
               "React 19",
               "Node.js / Express",
               "Python ML Service",
-              "MongoDB",
+              "Firebase Firestore",
               "Google Gemini & Local LLM",
               "Scikit-learn",
               "Tailwind CSS",
@@ -173,7 +179,7 @@ function AboutPage() {
                   <span>Công nghệ sử dụng:</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {["React", "Node.js", "Express.js", "MongoDB", "Machine Learning", "Random Forest", "Gradient Boosting"].map((tech) => (
+                  {["React", "Node.js", "Express.js", "Firebase Firestore", "Machine Learning", "Random Forest", "Gradient Boosting"].map((tech) => (
                     <span key={tech} className="px-2 py-0.5 rounded-md bg-teal-50/70 border border-teal-200/50 text-teal-800 text-[11px] font-semibold">
                       {tech}
                     </span>
@@ -248,7 +254,7 @@ function AboutPage() {
                   <span>Công nghệ sử dụng:</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {["React", "Node.js", "Express.js", "MongoDB", "NLP", "LLM Integration", "KNN Collaborative Filtering"].map((tech) => (
+                  {["React", "Node.js", "Express.js", "Firebase Firestore", "NLP", "LLM Integration", "KNN Collaborative Filtering"].map((tech) => (
                     <span key={tech} className="px-2 py-0.5 rounded-md bg-sky-50/70 border border-sky-200/50 text-sky-800 text-[11px] font-semibold">
                       {tech}
                     </span>
@@ -359,6 +365,77 @@ function AboutPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. Demo Access & Limits ── */}
+      <section className="flex flex-col gap-5">
+        <div>
+          <div className="inline-flex items-center gap-2 text-teal-700 text-xs font-extrabold uppercase tracking-widest">
+            <FontAwesomeIcon icon={faKey} />
+            <span>Dùng Thử Hệ Thống</span>
+          </div>
+          <h2 className="mt-1 mb-1 text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Tài Khoản Demo & Giới Hạn Vận Hành
+          </h2>
+          <p className="m-0 text-slate-500 text-xs sm:text-sm">
+            Thông tin dành cho hội đồng và người xem trải nghiệm trang quản trị.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="rounded-2xl border border-teal-200 bg-teal-50/50 p-6">
+            <h3 className="m-0 mb-3 text-base font-bold text-slate-900 flex items-center gap-2">
+              <FontAwesomeIcon icon={faIdCard} className="text-teal-700" />
+              Tài khoản quản trị (Admin)
+            </h3>
+            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+              <dt className="text-slate-500">Email</dt>
+              <dd className="m-0 font-mono font-semibold text-slate-900 break-all">{DEMO_ADMIN.email}</dd>
+              <dt className="text-slate-500">Mật khẩu</dt>
+              <dd className="m-0 font-mono font-semibold text-slate-900">{DEMO_ADMIN.password}</dd>
+            </dl>
+            <p className="mt-3 mb-4 text-xs text-slate-600 leading-relaxed">
+              Đăng nhập để xem bảng điều khiển, quản lý đơn hàng, sản phẩm, AI phân tích dự đoán và trợ lý AI quản trị.
+              Vui lòng không xóa hoặc sửa dữ liệu để người xem sau vẫn trải nghiệm đầy đủ.
+            </p>
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold no-underline transition-all shadow-xs cursor-pointer"
+            >
+              <span>Đăng nhập</span>
+              <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
+            </Link>
+          </div>
+
+          <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
+            <h3 className="m-0 mb-3 text-base font-bold text-slate-900 flex items-center gap-2">
+              <FontAwesomeIcon icon={faDatabase} className="text-amber-700" />
+              Giới hạn cơ sở dữ liệu
+            </h3>
+            <ul className="m-0 pl-0 list-none flex flex-col gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li className="flex gap-2">
+                <FontAwesomeIcon icon={faTriangleExclamation} className="text-amber-600 mt-1 shrink-0" />
+                <span>
+                  Hệ thống dùng <strong>Firebase Cloud Firestore gói miễn phí (Spark)</strong>: tối đa{" "}
+                  <strong>50.000 lượt đọc</strong> và <strong>20.000 lượt ghi</strong> mỗi ngày.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <FontAwesomeIcon icon={faTriangleExclamation} className="text-amber-600 mt-1 shrink-0" />
+                <span>
+                  Khi vượt hạn mức, trang sẽ báo lỗi tải dữ liệu cho tới khi hạn mức được làm mới.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <FontAwesomeIcon icon={faTriangleExclamation} className="text-amber-600 mt-1 shrink-0" />
+                <span>
+                  Các trang quản trị đọc nhiều dữ liệu (đơn hàng, người dùng), vì vậy hạn chế tải lại liên tục. Điểm AI phân
+                  tích dự đoán được tính sẵn và cập nhật định kỳ.
+                </span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
